@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flyer | World AIDS Day 2026 | SFVA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: letter; margin: 0.5in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", sans-serif; color: #1F1F1F; background: #eee; }
+    .sheet { width: 7.5in; min-height: 10in; margin: 20px auto; background: #fff; border: 10px solid #9E1B32; padding: 0.5in; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .logo { height: 1.1in; width: auto; }
+    .logo-fallback { display: inline-flex; align-items: center; justify-content: center; width: 1.1in; height: 1.1in; border-radius: 50%; background: #9E1B32; color: #F7F1E3; font-family: "Playfair Display", serif; font-weight: 800; font-size: 24px; }
+    .org { font-weight: 600; color: #6E0F22; margin: 8px 0 0; }
+    .ribbon { width: 0.6in; margin-top: 12px; }
+    h1 { font-family: "Playfair Display", serif; font-size: 46px; color: #6E0F22; margin: 6px 0 0; }
+    .date { font-size: 22px; font-weight: 700; color: #9E1B32; margin: 6px 0 14px; }
+    .themes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .themes span { border: 2px solid #9E1B32; border-radius: 999px; padding: 6px 16px; font-family: "Playfair Display", serif; font-weight: 700; color: #6E0F22; font-size: 17px; }
+    canvas { width: 3.4in; height: 3.4in; margin: 18px auto 6px; display: block; }
+    .scan { font-size: 20px; font-weight: 700; max-width: 5.5in; margin: 0 auto; }
+    .url { color: #5a5550; font-size: 13px; word-break: break-all; }
+    .print-btn { display: block; margin: 16px auto; padding: 14px 28px; font-size: 16px; font-weight: 700; background: #9E1B32; color: #fff; border: 0; border-radius: 10px; cursor: pointer; }
+    @media print { body { background: #fff; } .sheet { margin: 0; } .print-btn { display: none; } }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print this flyer</button>
+  <div class="sheet">
+    <div>
+      <img class="logo" src="assets/sfva-logo.png" alt="San Fernando Valley Alumnae Chapter, Delta Sigma Theta Sorority, Inc." data-fallback="SFVA" />
+      <p class="org">San Fernando Valley Alumnae Chapter<br />Delta Sigma Theta Sorority, Inc.</p>
+      <img class="ribbon" src="assets/ribbon.svg" alt="" />
+      <h1>World AIDS Day</h1>
+      <p class="date">Tuesday, December 1, 2026</p>
+      <div class="themes">
+        <span>Ending AIDS Starts with Access</span>
+        <span>Rethink. Rebuild. Rise.</span>
+      </div>
+    </div>
+    <div>
+      <canvas id="flyer-qr" class="qr-canvas" aria-label="QR code to the World AIDS Day site"></canvas>
+      <p class="scan">Scan to watch our videos, read the FAQ, and find free testing and resources</p>
+      <p class="url" id="flyer-url"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var SITE_URL = new URL("./", window.location.href).href;
+      document.getElementById("flyer-url").textContent = SITE_URL;
+      document.querySelectorAll("img[data-fallback]").forEach(function (img) {
+        img.addEventListener("error", function () {
+          var s = document.createElement("span");
+          s.className = "logo-fallback"; s.textContent = img.dataset.fallback;
+          img.replaceWith(s);
+        });
+      });
+      function draw(logo) {
+        var qr = qrcode(0, "H"); qr.addData(SITE_URL); qr.make();
+        var n = qr.getModuleCount(), m = 2, size = 1000, cell = size / (n + m * 2);
+        var cv = document.getElementById("flyer-qr"); cv.width = size; cv.height = size;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#6E0F22";
+        for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c))
+          ctx.fillRect(Math.floor((c + m) * cell), Math.floor((r + m) * cell), Math.ceil(cell), Math.ceil(cell));
+        if (logo) {
+          var box = size * 0.22, x = (size - box) / 2;
+          ctx.fillStyle = "#fff"; ctx.fillRect(x - 15, x - 15, box + 30, box + 30);
+          var k = Math.min(box / logo.naturalWidth, box / logo.naturalHeight);
+          ctx.drawImage(logo, (size - logo.naturalWidth * k) / 2, (size - logo.naturalHeight * k) / 2, logo.naturalWidth * k, logo.naturalHeight * k);
+        }
+      }
+      var logo = new Image();
+      logo.onload = function () { draw(logo); };
+      logo.onerror = function () { draw(null); };
+      logo.src = "assets/sfva-logo.png";
+    })();
+  </script>
+</body>
+</html>

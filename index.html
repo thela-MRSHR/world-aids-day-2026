@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World AIDS Day 2026 | SFVA Delta Sigma Theta</title>
+  <meta name="description" content="The San Fernando Valley Alumnae Chapter of Delta Sigma Theta Sorority, Inc. observes World AIDS Day, December 1, 2026. Watch our videos, read the FAQ, and find free testing and resources in Los Angeles and nationwide." />
+  <meta property="og:title" content="World AIDS Day 2026 | SFVA Delta Sigma Theta" />
+  <meta property="og:description" content="Ending AIDS Starts with Access. Rethink. Rebuild. Rise. Videos, FAQ, and LA and national HIV resources." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/sfva-logo.png" />
+  <meta name="theme-color" content="#9E1B32" />
+  <link rel="icon" href="assets/ribbon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SFVA World AIDS Day home">
+        <img class="logo" src="assets/sfva-logo.png" alt="San Fernando Valley Alumnae Chapter, Delta Sigma Theta Sorority, Inc." data-fallback="SFVA" />
+        <span class="brand-text">SFVA<span class="brand-sub">Delta Sigma Theta Sorority, Inc.</span></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#videos">Videos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#la-resources">LA Resources</a>
+        <a href="#national-resources">National</a>
+        <a href="#share">Share</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <img src="assets/ribbon.svg" alt="" class="hero-ribbon" aria-hidden="true" />
+        <p class="eyebrow">Tuesday, December 1, 2026</p>
+        <h1>World AIDS Day 2026</h1>
+        <p class="subhead">Remember. Recognize. Take Action.</p>
+        <p class="lead">The San Fernando Valley Alumnae Chapter of Delta Sigma Theta Sorority, Inc. stands with our community to honor the lives we have lost, support people living with HIV, and share the resources that save lives. This year, Delta Sigma Theta chapters are observing World AIDS Day under the global theme Ending AIDS Starts with Access, alongside the call to Rethink. Rebuild. Rise.</p>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><span id="cd-days">0</span><small>Days</small></div>
+          <div><span id="cd-hours">0</span><small>Hours</small></div>
+          <div><span id="cd-mins">0</span><small>Minutes</small></div>
+          <div><span id="cd-secs">0</span><small>Seconds</small></div>
+        </div>
+        <p class="today-msg" id="today-msg" hidden>Today we remember and recommit.</p>
+      </div>
+
+      <div class="theme-banner">
+        <div class="container">
+          <div class="theme-pills">
+            <div class="pill">
+              <strong>Ending AIDS Starts with Access</strong>
+              <small>2026 Global Theme (UNAIDS)</small>
+            </div>
+            <div class="pill">
+              <strong>Rethink. Rebuild. Rise.</strong>
+              <small>Our Call to Action</small>
+            </div>
+          </div>
+          <p class="theme-line">Access to testing, prevention, treatment, and care is how we end AIDS. Together we rethink our approach, rebuild our systems of support, and rise for our community.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="quick-actions">
+          <a class="btn btn-primary" href="#videos">Watch Our Videos</a>
+          <a class="btn btn-primary" href="#la-resources">Get Tested</a>
+          <a class="btn btn-primary" href="#faq">FAQ</a>
+          <a class="btn btn-primary" href="#share">Share This Page</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="section">
+      <div class="container">
+        <h2>Our Story Through the Years</h2>
+        <p class="section-intro">Watch the World AIDS Day videos created by our chapter.</p>
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container narrow">
+        <div class="print-only print-head">
+          <img class="logo" src="assets/sfva-logo.png" alt="" data-fallback="SFVA" />
+          <p>San Fernando Valley Alumnae Chapter, Delta Sigma Theta Sorority, Inc.</p>
+        </div>
+        <h2>World AIDS Day FAQ</h2>
+        <div class="faq" id="faq-list"></div>
+        <p class="disclaimer">This page is for education only and is not medical advice. Talk to a health care provider about your personal health.</p>
+        <button class="btn btn-outline no-print" id="print-faq">Download / Print FAQ</button>
+        <div class="print-only print-qr">
+          <canvas class="qr-canvas" width="200" height="200" aria-label="QR code to this page"></canvas>
+          <p>Scan for videos, resources, and free testing</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA RESOURCES -->
+    <section id="la-resources" class="section">
+      <div class="container">
+        <h2>Los Angeles &amp; San Fernando Valley Resources</h2>
+        <div class="filters" role="group" aria-label="Filter resources">
+          <button class="chip active" data-filter="All">All</button>
+          <button class="chip" data-filter="Testing">Testing</button>
+          <button class="chip" data-filter="PrEP/PEP">PrEP/PEP</button>
+          <button class="chip" data-filter="Care &amp; Support">Care &amp; Support</button>
+          <button class="chip" data-filter="Hotlines">Hotlines</button>
+        </div>
+        <div class="card-grid" id="la-grid"></div>
+        <p class="verified">Last verified: November 2026</p>
+      </div>
+    </section>
+
+    <!-- NATIONAL RESOURCES -->
+    <section id="national-resources" class="section section-alt">
+      <div class="container">
+        <h2>National Resources</h2>
+        <div class="locator-box">
+          <h3>Find HIV services near you</h3>
+          <p>Search by ZIP code for testing, PrEP, care, and housing.</p>
+          <div id="locator-slot"><button class="btn btn-primary" id="load-locator">Open the HIV.gov Locator</button></div>
+          <a class="text-link" href="https://locator.hiv.gov" target="_blank" rel="noopener">Or search on locator.hiv.gov</a>
+        </div>
+        <div class="card-grid" id="national-grid"></div>
+        <p class="verified">Last verified: November 2026</p>
+      </div>
+    </section>
+
+    <!-- SHARE / QR -->
+    <section id="share" class="section">
+      <div class="container narrow center">
+        <h2>Scan &amp; Share</h2>
+        <p class="section-intro">Point a phone camera at the code to open this page.</p>
+        <div class="qr-wrap">
+          <canvas id="qr-main" class="qr-canvas" width="300" height="300" aria-label="QR code to this page"></canvas>
+        </div>
+        <p class="url-text" id="url-text"></p>
+        <div class="share-actions">
+          <button class="btn btn-primary" id="dl-qr">Download QR (PNG)</button>
+          <button class="btn btn-primary" id="copy-link">Copy Link</button>
+          <button class="btn btn-primary" id="share-btn">Share</button>
+          <a class="btn btn-outline" href="flyer.html" target="_blank" rel="noopener">Print Flyer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img class="logo" src="assets/sfva-logo.png" alt="San Fernando Valley Alumnae Chapter, Delta Sigma Theta Sorority, Inc." data-fallback="SFVA" />
+      <p><strong>San Fernando Valley Alumnae Chapter, Delta Sigma Theta Sorority, Inc.</strong></p>
+      <p>In observance of World AIDS Day, December 1, 2026 | Ending AIDS Starts with Access | Rethink. Rebuild. Rise.</p>
+      <p>If you are in crisis, call or text <a href="tel:988">988</a>. For emergencies, call <a href="tel:911">911</a>.</p>
+      <p class="small">Information is for education only and is not medical advice.</p>
+      <p class="small">&copy; 2026 San Fernando Valley Alumnae Chapter, Delta Sigma Theta Sorority, Inc.</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Back to top">&#8593;</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
